@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brasa &amp; Ponto | Lanches, Hambúrgueres, Pizzas e Cachorros-Quentes em Nova Friburgo</title>
+  <title>Brasa &amp; Ponto | Pedidos de Lanches, Burgers, Pizzas e Hot Dogs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #09090b;
-      --bg-elevated: #111115;
-      --bg-card: #15151a;
-      --text: #f5f5f7;
-      --muted: #b4b4be;
-      --accent: #e11d2a;
-      --accent-hover: #be121e;
-      --accent-glow: rgba(225, 29, 42, 0.35);
-      --border: rgba(255, 255, 255, 0.11);
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-      --bg-image: url("foto.jpg");
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-warm: #f2ebe1;
+      --ink: #1e1916;
+      --muted: #5c524a;
+      --spice: #d9531e;
+      --spice-dark: #b43f12;
+      --herb: #2d6a4f;
+      --herb-soft: rgba(45, 106, 79, 0.12);
+      --border: rgba(30, 25, 22, 0.12);
+      --shadow: 0 12px 30px -14px rgba(30, 25, 22, 0.18);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg-photo: url("foto.jpg");
     }
 
     * {
@@ -35,56 +37,38 @@
     body {
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      overflow-x: hidden;
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
       position: relative;
     }
 
-    .site-bg {
+    /* Plano de fundo suave sem pesar a leitura clara */
+    .bg-layer {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: -1;
       background-image:
-        linear-gradient(
-          180deg,
-          rgba(9, 9, 11, 0.78) 0%,
-          rgba(9, 9, 11, 0.88) 55%,
-          rgba(9, 9, 11, 0.96) 100%
-        ),
-        radial-gradient(circle at 80% 12%, rgba(225, 29, 42, 0.18), transparent 45%),
-        var(--bg-image);
-      background-size: cover, auto, cover;
-      background-position: center, center, center;
-      background-repeat: no-repeat;
-      transform: scale(1.03);
+        linear-gradient(180deg, rgba(250, 246, 240, 0.92) 0%, rgba(250, 246, 240, 0.96) 100%),
+        var(--bg-photo);
+      background-size: cover;
+      background-position: center;
       pointer-events: none;
-    }
-
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, #9f121d, var(--accent), #ff4d58);
-      z-index: 50;
-      transition: width 0.12s linear;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(9, 9, 11, 0.84);
+      background: rgba(250, 246, 240, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav {
-      max-width: 1120px;
+    .topbar {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 15px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -92,573 +76,613 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      font-family: "Cinzel", Georgia, serif;
+    .logo {
+      font-family: "Fraunces", Georgia, serif;
       font-weight: 800;
-      font-size: 1.35rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text);
+      font-size: 1.45rem;
+      color: var(--ink);
       text-decoration: none;
-      transition: transform 0.35s var(--ease-smooth);
+      letter-spacing: -0.02em;
     }
 
-    .brand:hover {
-      transform: scale(1.02);
+    .logo span {
+      color: var(--spice);
     }
 
-    .brand span {
-      color: var(--accent);
+    .pill-badge {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--herb-soft);
+      color: var(--herb);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 106, 79, 0.25);
     }
 
-    .nav-links {
+    .top-actions {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .nav-links a:not(.btn) {
-      font-family: "Oswald", sans-serif;
-      position: relative;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 0;
-      transition: color 0.3s var(--ease-smooth);
-    }
-
-    .nav-links a:not(.btn)::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -2px;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      transition: width 0.35s var(--ease-smooth);
-    }
-
-    .nav-links a:not(.btn):hover {
-      color: var(--text);
-    }
-
-    .nav-links a:not(.btn):hover::after {
-      width: 100%;
-    }
-
-    .btn {
-      font-family: "Oswald", sans-serif;
+    .btn-primary {
+      font-family: "Space Grotesk", sans-serif;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--accent);
-      color: #ffffff;
+      background: var(--spice);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 12px 22px;
-      border-radius: 6px;
-      border: 1px solid transparent;
       cursor: pointer;
-      box-shadow: 0 6px 20px -6px var(--accent-glow);
-      transition:
-        background-color 0.3s var(--ease-smooth),
-        transform 0.35s var(--ease-smooth),
-        box-shadow 0.35s var(--ease-smooth);
+      transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      box-shadow: 0 8px 20px -8px rgba(217, 83, 30, 0.55);
     }
 
-    .btn:hover {
-      background: var(--accent-hover);
+    .btn-primary:hover {
+      background: var(--spice-dark);
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px -6px rgba(225, 29, 42, 0.55);
     }
 
-    .btn:active {
-      transform: translateY(0) scale(0.98);
-    }
-
-    .btn-outline {
-      font-family: "Oswald", sans-serif;
+    .btn-secondary {
+      font-family: "Space Grotesk", sans-serif;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 12px 20px;
-      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
       border: 1px solid var(--border);
-      background: rgba(15, 15, 19, 0.65);
-      transition:
-        border-color 0.3s var(--ease-smooth),
-        background-color 0.3s var(--ease-smooth),
-        transform 0.35s var(--ease-smooth);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      background: rgba(225, 29, 42, 0.16);
-      transform: translateY(-2px);
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 72px 24px;
-    }
-
-    .hero {
-      position: relative;
-      padding: 92px 24px 78px;
-      max-width: 1120px;
-      margin: 0 auto;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tag {
-      font-family: "Oswald", sans-serif;
-      display: inline-block;
-      color: var(--accent);
-      font-size: 0.85rem;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--spice);
+      background: var(--surface-warm);
+      transform: translateY(-1px);
+    }
+
+    /* Faixa de apresentação horizontal em destaque */
+    .hero-banner {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(120deg, var(--surface) 0%, var(--surface-warm) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      animation: fadeSlideUp 0.6s var(--ease) both;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     h1 {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: clamp(2.2rem, 5.8vw, 4.3rem);
-      line-height: 1.08;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      max-width: 18ch;
-      margin-bottom: 22px;
-      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 10px 0 12px;
     }
 
     h1 span {
-      color: var(--accent);
-      text-shadow: 0 0 28px rgba(225, 29, 42, 0.45);
+      color: var(--spice);
     }
 
-    .hero p {
+    .hero-copy p {
       color: var(--muted);
-      max-width: 56ch;
-      font-size: 1.04rem;
-      margin-bottom: 30px;
+      font-size: 1rem;
+      max-width: 52ch;
     }
 
-    .actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    h2 {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: clamp(1.6rem, 3.6vw, 2.35rem);
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 34px;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      max-width: 60ch;
-      font-size: 0.98rem;
-    }
-
-    .portfolio-grid {
+    .steps-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 20px;
+      gap: 12px;
     }
 
-    .gallery-card {
-      position: relative;
-      background: rgba(21, 21, 26, 0.9);
-      backdrop-filter: blur(6px);
+    .step-box {
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+
+    .step-box:hover {
+      transform: translateX(4px);
+      border-color: rgba(217, 83, 30, 0.4);
+    }
+
+    .step-num {
+      font-family: "Space Grotesk", sans-serif;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(217, 83, 30, 0.14);
+      color: var(--spice);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-box strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .step-box small {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* Layout principal: Cardápio + Comanda do Chef */
+    .workspace {
+      max-width: 1180px;
+      margin: 28px auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .section-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      font-family: "Space Grotesk", sans-serif;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .menu-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .dish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .dish-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(217, 83, 30, 0.45);
+    }
+
+    .dish-photo {
+      width: 112px;
+      height: 112px;
       border-radius: 12px;
       overflow: hidden;
-      transition:
-        transform 0.45s var(--ease-smooth),
-        border-color 0.45s var(--ease-smooth),
-        box-shadow 0.45s var(--ease-smooth);
-    }
-
-    .gallery-card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(225, 29, 42, 0.55);
-      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.85), 0 0 24px -10px var(--accent-glow);
-    }
-
-    .thumb-wrap {
+      background: var(--surface-warm);
       position: relative;
-      aspect-ratio: 4 / 5;
-      background: #101014;
-      overflow: hidden;
     }
 
-    .thumb-wrap img {
+    .dish-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.65s var(--ease-smooth);
+      transition: transform 0.45s var(--ease);
     }
 
-    .gallery-card:hover .thumb-wrap img {
-      transform: scale(1.06);
+    .dish-card:hover .dish-photo img {
+      transform: scale(1.05);
     }
 
-    .demo-art {
+    .dish-fallback {
       width: 100%;
       height: 100%;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px;
-      background:
-        linear-gradient(165deg, rgba(225, 29, 42, 0.22) 0%, rgba(15, 15, 19, 0.94) 55%, #09090b 100%);
-      position: relative;
-    }
-
-    .demo-art::before {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 8px;
-      pointer-events: none;
-    }
-
-    .demo-badge {
-      font-family: "Oswald", sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #ff6b75;
-      position: relative;
-      z-index: 1;
-    }
-
-    .demo-motif {
-      font-family: "Cinzel", serif;
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #ffffff;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      line-height: 1.2;
-      position: relative;
-      z-index: 1;
+      padding: 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--spice);
+      background: linear-gradient(135deg, #f5e9dc, #ead7c3);
     }
 
-    .demo-foot {
-      font-size: 0.78rem;
-      color: var(--muted);
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-meta {
-      padding: 16px 18px;
-      border-top: 1px solid var(--border);
-    }
-
-    .card-meta h3 {
-      font-family: "Oswald", sans-serif;
-      font-size: 1.05rem;
-      letter-spacing: 0.05em;
+    .dish-cat {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      letter-spacing: 0.08em;
+      color: var(--herb);
     }
 
-    .card-meta p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: rgba(21, 21, 26, 0.88);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 26px;
-      transition:
-        transform 0.4s var(--ease-smooth),
-        border-color 0.4s var(--ease-smooth),
-        background-color 0.4s var(--ease-smooth);
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(225, 29, 42, 0.45);
-      background: rgba(25, 25, 32, 0.94);
-    }
-
-    .card h3 {
-      font-family: "Oswald", sans-serif;
+    .dish-info h3 {
+      font-family: "Fraunces", Georgia, serif;
       font-size: 1.15rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      color: var(--text);
+      margin: 2px 0 4px;
     }
 
-    .card p {
+    .dish-info p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.88rem;
     }
 
-    .cta-box {
-      background: linear-gradient(135deg, rgba(225, 29, 42, 0.22), rgba(21, 21, 26, 0.95));
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(225, 29, 42, 0.38);
-      border-radius: 14px;
-      padding: 38px 30px;
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .qty-btn:hover {
+      background: var(--spice);
+      color: #fff;
+      border-color: var(--spice);
+    }
+
+    .qty-btn:active {
+      transform: scale(0.94);
+    }
+
+    .qty-val {
+      font-family: "Space Grotesk", sans-serif;
+      min-width: 22px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    /* Painel lateral: Notificação exata para o chefe */
+    .chef-panel {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .chef-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      box-shadow: 0 20px 45px -24px rgba(225, 29, 42, 0.45);
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .chef-header h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.3rem;
+    }
+
+    .count-tag {
+      font-family: "Space Grotesk", sans-serif;
+      background: var(--spice);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .order-items {
+      min-height: 92px;
+      max-height: 240px;
+      overflow-y: auto;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: var(--surface-warm);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .order-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-warm);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .order-line strong {
+      font-weight: 700;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field-group input,
+    .field-group textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      transition: border-color 0.2s var(--ease);
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-color: var(--spice);
+    }
+
+    .chef-preview {
+      background: #181512;
+      color: #f7f3ee;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      white-space: pre-line;
+      margin-bottom: 16px;
+      max-height: 165px;
+      overflow-y: auto;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .panel-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .status-note {
+      font-size: 0.82rem;
+      color: var(--herb);
+      min-height: 18px;
+      text-align: center;
+      font-weight: 600;
     }
 
     footer {
       border-top: 1px solid var(--border);
-      background: rgba(9, 9, 11, 0.85);
-      padding: 30px 24px;
+      background: var(--surface);
+      padding: 24px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition:
-        opacity 0.75s var(--ease-smooth),
-        transform 0.75s var(--ease-smooth);
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .hero .reveal {
-      transition-delay: var(--delay, 0ms);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
+    @media (max-width: 920px) {
+      .hero-card,
+      .workspace {
+        grid-template-columns: 1fr;
       }
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
+
+      .chef-panel {
+        position: static;
       }
-      .btn,
-      .btn-outline,
-      .gallery-card,
-      .card,
-      .thumb-wrap img {
-        transition: none;
+    }
+
+    @media (max-width: 540px) {
+      .dish-card {
+        grid-template-columns: 84px 1fr;
+      }
+
+      .dish-photo {
+        width: 84px;
+        height: 84px;
+      }
+
+      .qty-controls {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
       }
     }
   </style>
 </head>
 <body>
-  <div class="site-bg" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-layer" aria-hidden="true"></div>
 
   <header>
-    <nav class="nav">
-      <a href="#" class="brand">BRASA &amp; <span>PONTO</span></a>
-      <div class="nav-links">
-        <a href="#cardapio">Cardápio</a>
-        <a href="#especiais">Destaques</a>
-        <a href="#pedido" class="btn" data-whatsapp-link>Fazer pedido</a>
+    <div class="topbar">
+      <a href="#" class="logo">Brasa <span>&amp;</span> Ponto</a>
+      <span class="pill-badge">Lanches · Burgers · Pizzas · Hot Dogs</span>
+      <div class="top-actions">
+        <a href="#cardapio" class="btn-secondary">Cardápio</a>
+        <a href="#comanda-chefe" class="btn-primary">Enviar ao chefe</a>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <span class="tag reveal" style="--delay: 40ms;">Lanches · Hambúrgueres · Pizzas · Cachorros-Quentes</span>
-      <h1 class="reveal" style="--delay: 120ms;">Sabor intenso. <span>Feito na hora.</span></h1>
-      <p class="reveal" style="--delay: 200ms;">
-        Hambúrgueres suculentos, pizzas assadas no ponto, lanches caprichados e cachorros-quentes completos preparados com ingredientes frescos em Nova Friburgo.
+  <section class="hero-banner">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <span class="pill-badge">Pedido direto sem confusão</span>
+        <h1>Monte o seu pedido e <span>notifique o chefe.</span></h1>
+        <p>
+          Escolha os lanches, hambúrgueres, pizzas ou cachorros-quentes, informe observações do preparo e gere a notificação exata do seu pedido para o chefe.
+        </p>
+      </div>
+      <div class="steps-strip">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <div>
+            <strong>Escolha os itens</strong>
+            <small>Adicione quantidades no cardápio ao lado ou abaixo.</small>
+          </div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Detalhe o preparo</strong>
+            <small>Ponto da carne, sem cebola, borda ou entrega/retirada.</small>
+          </div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Notifique o chefe</strong>
+            <small>O chefe recebe exatamente o que você pediu.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section id="cardapio">
+      <h2 class="section-title">Cardápio</h2>
+      <p class="section-desc">
+        Toque em <strong>+</strong> para montar o pedido exato que vai aparecer na notificação do chefe.
       </p>
-      <div class="actions reveal" style="--delay: 280ms;">
-        <a href="#pedido" class="btn" data-whatsapp-link>Pedir no WhatsApp</a>
-        <a href="#cardapio" class="btn-outline">Ver cardápio</a>
+
+      <div class="filter-bar" role="tablist" aria-label="Filtrar categorias">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos (5)</button>
+        <button type="button" class="filter-btn" data-filter="Hambúrgueres">Hambúrgueres</button>
+        <button type="button" class="filter-btn" data-filter="Pizzas">Pizzas</button>
+        <button type="button" class="filter-btn" data-filter="Lanches">Lanches</button>
+        <button type="button" class="filter-btn" data-filter="Cachorros-Quentes">Cachorros-Quentes</button>
+        <button type="button" class="filter-btn" data-filter="Combos">Combos</button>
       </div>
+
+      <div class="menu-list" id="menuList"></div>
     </section>
 
-    <section id="cardapio" class="container">
-      <div class="section-head reveal">
-        <div>
-          <span class="tag">Cardápio da Casa</span>
-          <h2>O Que Sai Por Aqui</h2>
-          <p class="section-sub">
-            Cinco opções no destaque da vitrine usando os arquivos <code>foto1.jpg</code> a <code>foto5.jpg</code> e plano de fundo <code>foto.jpg</code>.
-          </p>
-        </div>
-        <a href="#pedido" class="btn-outline" data-whatsapp-link>Montar meu pedido</a>
+    <aside class="chef-panel" id="comanda-chefe">
+      <div class="chef-header">
+        <h2>Pedido do Cliente</h2>
+        <span class="count-tag" id="itemCountTag">0 itens</span>
       </div>
 
-      <div class="portfolio-grid">
-        <article class="gallery-card reveal">
-          <div class="thumb-wrap">
-            <img src="foto1.jpg" alt="Hambúrguer artesanal da casa" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="demo-art" style="display: none;">
-              <span class="demo-badge">Item 01 · Burgers</span>
-              <div class="demo-motif">Smash<br/>&amp; Burger</div>
-              <span class="demo-foot">Nova Friburgo · RJ</span>
-            </div>
-          </div>
-          <div class="card-meta">
-            <h3>Hambúrgueres</h3>
-            <p>Carnes grelhadas no ponto, queijo derretido e pão macio.</p>
-          </div>
-        </article>
-
-        <article class="gallery-card reveal">
-          <div class="thumb-wrap">
-            <img src="foto2.jpg" alt="Pizza artesanal recheada" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="demo-art" style="display: none;">
-              <span class="demo-badge">Item 02 · Pizzas</span>
-              <div class="demo-motif">Pizzas<br/>Na Brasa</div>
-              <span class="demo-foot">Nova Friburgo · RJ</span>
-            </div>
-          </div>
-          <div class="card-meta">
-            <h3>Pizzas</h3>
-            <p>Massa saborosa, borda caprichada e recheios generosos.</p>
-          </div>
-        </article>
-
-        <article class="gallery-card reveal">
-          <div class="thumb-wrap">
-            <img src="foto3.jpg" alt="Lanche especial da chapa" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="demo-art" style="display: none;">
-              <span class="demo-badge">Item 03 · Lanches</span>
-              <div class="demo-motif">Lanches<br/>Da Chapa</div>
-              <span class="demo-foot">Nova Friburgo · RJ</span>
-            </div>
-          </div>
-          <div class="card-meta">
-            <h3>Lanches Especiais</h3>
-            <p>Combinações quentinhas montadas na chapa com muito recheio.</p>
-          </div>
-        </article>
-
-        <article class="gallery-card reveal">
-          <div class="thumb-wrap">
-            <img src="foto4.jpg" alt="Cachorro-quente completo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="demo-art" style="display: none;">
-              <span class="demo-badge">Item 04 · Hot Dogs</span>
-              <div class="demo-motif">Cachorro<br/>Quente</div>
-              <span class="demo-foot">Nova Friburgo · RJ</span>
-            </div>
-          </div>
-          <div class="card-meta">
-            <h3>Cachorros-Quentes</h3>
-            <p>Clássicos e turbinados com molhos especiais e acompanhamentos.</p>
-          </div>
-        </article>
-
-        <article class="gallery-card reveal">
-          <div class="thumb-wrap">
-            <img src="foto5.jpg" alt="Combo com porções e lanches" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="demo-art" style="display: none;">
-              <span class="demo-badge">Item 05 · Combos</span>
-              <div class="demo-motif">Combos<br/>Completos</div>
-              <span class="demo-foot">Nova Friburgo · RJ</span>
-            </div>
-          </div>
-          <div class="card-meta">
-            <h3>Combos &amp; Porções</h3>
-            <p>Perfeitos para matar a fome sozinho, em dupla ou em família.</p>
-          </div>
-        </article>
+      <div class="order-items" id="orderItemsList">
+        <div class="empty-state">Nenhum item adicionado ainda. Use os botões <strong>+</strong> no cardápio.</div>
       </div>
-    </section>
 
-    <section id="especiais" class="container">
-      <div class="section-head reveal">
-        <div>
-          <span class="tag">Qualidade no Preparo</span>
-          <h2>Por Que Pedir Aqui</h2>
-          <p class="section-sub">
-            Do preparo na chapa e no forno até a embalagem, tudo pensado para chegar quentinho e saboroso.
-          </p>
-        </div>
+      <div class="field-group">
+        <label for="clienteNome">Seu nome</label>
+        <input type="text" id="clienteNome" placeholder="Ex.: Lucas" />
       </div>
-      <div class="grid">
-        <article class="card reveal">
-          <h3>Preparo na Hora</h3>
-          <p>Lanches, hambúrgueres, pizzas e cachorros-quentes montados sob demanda para manter textura e sabor.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Variedade Para Toda Fome</h3>
-          <p>Opções rápidas para o dia a dia ou combinações caprichadas para o fim de noite.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Atendimento Direto</h3>
-          <p>Faça seu pedido de forma simples e rápida assim que o número oficial for adicionado.</p>
-        </article>
-      </div>
-    </section>
 
-    <section id="pedido" class="container">
-      <div class="cta-box reveal">
-        <div>
-          <span class="tag">Pedidos · Nova Friburgo</span>
-          <h2>Bateu a fome?</h2>
-          <p class="section-sub" style="margin-bottom: 0;">
-            Envie o seu pedido de lanche, hambúrguer, pizza ou cachorro-quente assim que o novo número for configurado.
-          </p>
-        </div>
-        <div class="actions">
-          <a href="#pedido" class="btn" data-whatsapp-link>Pedir agora</a>
-          <a href="#cardapio" class="btn-outline">Voltar ao cardápio</a>
-        </div>
+      <div class="field-group">
+        <label for="clienteObs">Observações para o chefe</label>
+        <textarea id="clienteObs" rows="2" placeholder="Ex.: burger ao ponto, sem picles, entrega ou retirada..."></textarea>
       </div>
-    </section>
+
+      <div class="field-group">
+        <label>Prévia exata da notificação para o chefe</label>
+        <div class="chef-preview" id="chefPreview">Aguardando itens do pedido...</div>
+      </div>
+
+      <div class="panel-actions">
+        <button type="button" class="btn-primary" id="btnNotificarChefe">Notificar chefe com o pedido exato</button>
+        <button type="button" class="btn-secondary" id="btnCopiarPedido">Copiar texto do pedido</button>
+        <div class="status-note" id="statusNote" role="status" aria-live="polite"></div>
+      </div>
+    </aside>
   </main>
 
   <footer>
@@ -670,48 +694,207 @@
       // Será preenchido no próximo comando com o novo número (ex.: "5522999999999")
       const NOVO_NUMERO_WHATSAPP = "";
 
-      if (NOVO_NUMERO_WHATSAPP) {
-        const msg = encodeURIComponent("Olá! Gostaria de fazer um pedido de lanche, hambúrguer, pizza ou cachorro-quente.");
-        document.querySelectorAll("[data-whatsapp-link]").forEach((el) => {
-          el.setAttribute("href", `https://wa.me/${NOVO_NUMERO_WHATSAPP}?text=${msg}`);
-          el.setAttribute("target", "_blank");
-          el.setAttribute("rel", "noopener noreferrer");
-        });
-      }
-
-      const progressEl = document.getElementById("scrollProgress");
-      const reveals = document.querySelectorAll(".reveal");
-
-      const updateScroll = () => {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-        if (progressEl) {
-          progressEl.style.width = pct + "%";
-        }
-      };
-
-      window.addEventListener("scroll", updateScroll, { passive: true });
-      updateScroll();
-
-      if (!("IntersectionObserver" in window)) {
-        reveals.forEach((el) => el.classList.add("is-visible"));
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
+      const MENU = [
+        {
+          id: "burger-casa",
+          categoria: "Hambúrgueres",
+          nome: "Hambúrguer Artesanal da Casa",
+          descricao: "Blend grelhado na chapa, queijo fundido e molho especial.",
+          foto: "foto1.jpg"
         },
-        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
-      );
+        {
+          id: "pizza-forno",
+          categoria: "Pizzas",
+          nome: "Pizza Especial da Casa",
+          descricao: "Massa assada no ponto, molho temperado e cobertura caprichada.",
+          foto: "foto2.jpg"
+        },
+        {
+          id: "lanche-chapa",
+          categoria: "Lanches",
+          nome: "Lanche Completo na Chapa",
+          descricao: "Pão macio, carnes e complementos preparados na hora.",
+          foto: "foto3.jpg"
+        },
+        {
+          id: "hotdog-especial",
+          categoria: "Cachorros-Quentes",
+          nome: "Cachorro-Quente Turbinado",
+          descricao: "Salsichas no ponto, molhos da casa e acompanhamentos variados.",
+          foto: "foto4.jpg"
+        },
+        {
+          id: "combo-galera",
+          categoria: "Combos",
+          nome: "Combo Lanche / Burger + Extra",
+          descricao: "Opção completa para matar a fome com porção ou acompanhamento.",
+          foto: "foto5.jpg"
+        }
+      ];
 
-      reveals.forEach((el) => observer.observe(el));
+      const quantities = {};
+      MENU.forEach((item) => {
+        quantities[item.id] = 0;
+      });
+
+      let activeFilter = "todos";
+
+      const menuListEl = document.getElementById("menuList");
+      const orderItemsListEl = document.getElementById("orderItemsList");
+      const itemCountTagEl = document.getElementById("itemCountTag");
+      const chefPreviewEl = document.getElementById("chefPreview");
+      const clienteNomeEl = document.getElementById("clienteNome");
+      const clienteObsEl = document.getElementById("clienteObs");
+      const statusNoteEl = document.getElementById("statusNote");
+      const btnNotificarChefe = document.getElementById("btnNotificarChefe");
+      const btnCopiarPedido = document.getElementById("btnCopiarPedido");
+
+      function renderMenu() {
+        const filtered = activeFilter === "todos"
+          ? MENU
+          : MENU.filter((item) => item.categoria === activeFilter);
+
+        menuListEl.innerHTML = filtered
+          .map((item) => {
+            const qtd = quantities[item.id];
+            return `
+              <article class="dish-card">
+                <div class="dish-photo">
+                  <img src="${item.foto}" alt="${item.nome}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="dish-fallback" style="display:none;">${item.categoria}</div>
+                </div>
+                <div class="dish-info">
+                  <span class="dish-cat">${item.categoria}</span>
+                  <h3>${item.nome}</h3>
+                  <p>${item.descricao}</p>
+                </div>
+                <div class="qty-controls">
+                  <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}" aria-label="Diminuir ${item.nome}">-</button>
+                  <span class="qty-val">${qtd}</span>
+                  <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}" aria-label="Adicionar ${item.nome}">+</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function buildChefMessage() {
+        const selected = MENU.filter((item) => quantities[item.id] > 0);
+        const nome = (clienteNomeEl.value || "").trim();
+        const obs = (clienteObsEl.value || "").trim();
+
+        if (!selected.length) {
+          return "";
+        }
+
+        const linhas = [
+          "🔔 NOVO PEDIDO PARA O CHEFE",
+          nome ? `Cliente: ${nome}` : "Cliente: Não informado",
+          "",
+          "Itens solicitados:"
+        ];
+
+        selected.forEach((item) => {
+          linhas.push(`• ${quantities[item.id]}x ${item.nome}`);
+        });
+
+        if (obs) {
+          linhas.push("", `Observações: ${obs}`);
+        }
+
+        return linhas.join("\n");
+      }
+
+      function renderOrderPanel() {
+        const selected = MENU.filter((item) => quantities[item.id] > 0);
+        const totalUnits = selected.reduce((sum, item) => sum + quantities[item.id], 0);
+
+        itemCountTagEl.textContent = `${totalUnits} ${totalUnits === 1 ? "item" : "itens"}`;
+
+        if (!selected.length) {
+          orderItemsListEl.innerHTML = `<div class="empty-state">Nenhum item adicionado ainda. Use os botões <strong>+</strong> no cardápio.</div>`;
+          chefPreviewEl.textContent = "Aguardando itens do pedido...";
+          return;
+        }
+
+        orderItemsListEl.innerHTML = selected
+          .map(
+            (item) => `
+              <div class="order-line">
+                <span><strong>${quantities[item.id]}x</strong> ${item.nome}</span>
+                <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}" title="Remover 1">×</button>
+              </div>
+            `
+          )
+          .join("");
+
+        chefPreviewEl.textContent = buildChefMessage();
+      }
+
+      function changeQty(id, delta) {
+        const next = Math.max(0, (quantities[id] || 0) + delta);
+        quantities[id] = next;
+        statusNoteEl.textContent = "";
+        renderMenu();
+        renderOrderPanel();
+      }
+
+      document.addEventListener("click", (e) => {
+        const qtyBtn = e.target.closest(".qty-btn");
+        if (qtyBtn) {
+          const id = qtyBtn.getAttribute("data-id");
+          const action = qtyBtn.getAttribute("data-action");
+          changeQty(id, action === "inc" ? 1 : -1);
+          return;
+        }
+
+        const filterBtn = e.target.closest(".filter-btn");
+        if (filterBtn) {
+          activeFilter = filterBtn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          filterBtn.classList.add("active");
+          renderMenu();
+        }
+      });
+
+      clienteNomeEl.addEventListener("input", renderOrderPanel);
+      clienteObsEl.addEventListener("input", renderOrderPanel);
+
+      btnCopiarPedido.addEventListener("click", async () => {
+        const msg = buildChefMessage();
+        if (!msg) {
+          statusNoteEl.textContent = "Adicione pelo menos 1 item antes de copiar.";
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(msg);
+          statusNoteEl.textContent = "Pedido exato copiado!";
+        } catch {
+          statusNoteEl.textContent = "Selecione ou envie o pedido pelo botão do chefe.";
+        }
+      });
+
+      btnNotificarChefe.addEventListener("click", () => {
+        const msg = buildChefMessage();
+        if (!msg) {
+          statusNoteEl.textContent = "Escolha pelo menos 1 item para notificar o chefe.";
+          return;
+        }
+
+        if (!NOVO_NUMERO_WHATSAPP) {
+          statusNoteEl.textContent = "Pedido montado! Aguardando o próximo comando com o novo número.";
+          return;
+        }
+
+        const cleanNum = NOVO_NUMERO_WHATSAPP.replace(/\D/g, "");
+        const url = `https://wa.me/${cleanNum}?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+        statusNoteEl.textContent = "Notificação enviada ao WhatsApp do chefe!";
+      });
+
+      renderMenu();
+      renderOrderPanel();
     })();
   </script>
 </body>
